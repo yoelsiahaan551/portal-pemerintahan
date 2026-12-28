@@ -20,62 +20,29 @@
                 </p>
             </div>
 
-            {{-- Soft Pill Filters + Horizontal Slide Controls --}}
-            <div class="flex flex-wrap items-center gap-2.5">
-                <div class="flex items-center gap-1.5 rounded-full bg-[#ECE2D0] p-1">
-                    <button
-                        type="button"
-                        data-project-filter="all"
-                        aria-pressed="true"
-                        class="cursor-pointer rounded-full bg-[#2D1E17] px-4 py-1.5 text-xs font-semibold text-[#F6F0E4] transition"
-                    >
-                        Semua ({{ $projects->count() }})
-                    </button>
-                    <button
-                        type="button"
-                        data-project-filter="roblox"
-                        aria-pressed="false"
-                        class="cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#5C4638] transition hover:text-[#2D1E17]"
-                    >
-                        🎮 Roblox ({{ $projects->where('category', 'roblox')->count() }})
-                    </button>
-                    <button
-                        type="button"
-                        data-project-filter="web"
-                        aria-pressed="false"
-                        class="cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold text-[#5C4638] transition hover:text-[#2D1E17]"
-                    >
-                        💻 Web ({{ $projects->where('category', 'web')->count() }})
-                    </button>
-                </div>
-
-                <div class="flex items-center gap-1.5">
-                    <button
-                        id="carousel-prev"
-                        type="button"
-                        aria-label="Geser proyek ke kiri"
-                        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#FFFDF8] text-sm font-bold text-[#2D1E17] shadow-xs transition hover:-translate-y-0.5 hover:bg-[#2D1E17] hover:text-[#F6F0E4] disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                        ←
-                    </button>
-                    <button
-                        id="carousel-next"
-                        type="button"
-                        aria-label="Geser proyek ke kanan"
-                        class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#FFFDF8] text-sm font-bold text-[#2D1E17] shadow-xs transition hover:-translate-y-0.5 hover:bg-[#2D1E17] hover:text-[#F6F0E4] disabled:cursor-not-allowed disabled:opacity-35"
-                    >
-                        →
-                    </button>
-                </div>
+            {{-- Clean Horizontal Slide Controls Only --}}
+            <div class="flex items-center gap-2">
+                <button
+                    id="carousel-prev"
+                    type="button"
+                    aria-label="Geser proyek ke kiri"
+                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#FFFDF8] text-sm font-bold text-[#2D1E17] shadow-xs transition hover:-translate-y-0.5 hover:bg-[#2D1E17] hover:text-[#F6F0E4] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                    ←
+                </button>
+                <button
+                    id="carousel-next"
+                    type="button"
+                    aria-label="Geser proyek ke kanan"
+                    class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-[#FFFDF8] text-sm font-bold text-[#2D1E17] shadow-xs transition hover:-translate-y-0.5 hover:bg-[#2D1E17] hover:text-[#F6F0E4] disabled:cursor-not-allowed disabled:opacity-35"
+                >
+                    →
+                </button>
             </div>
         </div>
 
-        <p id="visible-projects-count" class="mt-3 text-xs font-medium text-[#8B7160]">
-            {{ $projects->count() }} proyek · geser ke samping untuk lihat semua
-        </p>
-
         {{-- Single-Row Horizontal Sliding Carousel --}}
-        <div class="relative mt-6">
+        <div class="relative mt-8">
             <div
                 id="projects-carousel"
                 class="no-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-6 pt-2"

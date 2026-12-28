@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initMobileMenu();
     initCowCompanion();
-    initProjectFilters();
     initProjectCarousel();
     initProjectModal();
     initScrollReveal();
@@ -110,52 +109,6 @@ function initMobileMenu() {
         link.addEventListener('click', () => {
             drawer.classList.add('hidden');
             btn.setAttribute('aria-expanded', 'false');
-        });
-    });
-}
-
-/**
- * Interactive project filter pills (All / Roblox / Web)
- */
-function initProjectFilters() {
-    const filterButtons = document.querySelectorAll('[data-project-filter]');
-    const projectCards = document.querySelectorAll('[data-project-card]');
-    const counterEl = document.getElementById('visible-projects-count');
-
-    if (!filterButtons.length || !projectCards.length) return;
-
-    filterButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const category = btn.dataset.projectFilter;
-
-            filterButtons.forEach((item) => {
-                const isActive = item === btn;
-                item.setAttribute('aria-pressed', String(isActive));
-                item.classList.toggle('bg-[#2D1E17]', isActive);
-                item.classList.toggle('text-[#F6F0E4]', isActive);
-                item.classList.toggle('text-[#5C4638]', !isActive);
-            });
-
-            let visible = 0;
-            projectCards.forEach((card) => {
-                const match = category === 'all' || card.dataset.category === category;
-                card.classList.toggle('hidden', !match);
-                if (match) {
-                    visible += 1;
-                    card.classList.remove('is-visible');
-                    requestAnimationFrame(() => card.classList.add('is-visible'));
-                }
-            });
-
-            if (counterEl) {
-                counterEl.textContent = `${visible} proyek · geser ke samping untuk lihat semua`;
-            }
-
-            const track = document.getElementById('projects-carousel');
-            if (track) {
-                track.scrollTo({ left: 0, behavior: 'smooth' });
-                setTimeout(() => track.dispatchEvent(new Event('scroll')), 260);
-            }
         });
     });
 }
