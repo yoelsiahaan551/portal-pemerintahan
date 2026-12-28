@@ -1,9 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    initScrollProgress();
     initMobileMenu();
-    initHeroModeSwitcher();
-    initHeroViewportGallery();
-    initTiltCards();
     initCowCompanion();
     initProjectFilters();
     initProjectCarousel();
@@ -13,25 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /**
- * Smooth top scroll progress bar
- */
-function initScrollProgress() {
-    const bar = document.getElementById('scroll-progress-bar');
-    if (!bar) return;
-
-    const update = () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
-        bar.style.width = `${pct.toFixed(2)}%`;
-    };
-
-    window.addEventListener('scroll', update, { passive: true });
-    update();
-}
-
-/**
- * Cute floating emoji burst animation at any element or click coordinates
+ * Cute floating emoji burst animation on click
  */
 function spawnEmojiBurst(x, y, emojis = ['🐮', '✨', '☕', '🐄', '⭐']) {
     const count = 9;
@@ -58,7 +36,7 @@ function spawnEmojiBurst(x, y, emojis = ['🐮', '✨', '☕', '🐄', '⭐']) {
 }
 
 /**
- * Interactive Cute Cow Mascot Companion & Moo! Sticker Reactions
+ * Interactive Cute Cow Mascot Companion & Sticker Reactions
  */
 function initCowCompanion() {
     const cowTriggers = document.querySelectorAll('[data-cow-trigger]');
@@ -72,8 +50,8 @@ function initCowCompanion() {
         'Laravel 13 + Tailwind v4, sat-set anti lemot! 🚀',
         'Capek ngoding? Santai dulu di Danau Toba 🌊🎡',
         '100% bebas bug... kayaknya sih 🐮✨',
-        'Halo! Klik kartu proyek buat lihat detailnya ya 💻',
-        'Mau kolaborasi web atau map Roblox? Gas kirim brief! 💌',
+        'Geser kartu karyaku ke samping buat lihat semuanya ya 💻',
+        'Mau kolaborasi web atau map Roblox? Gas kirim pesan! 💌',
     ];
 
     let lineIdx = 0;
@@ -106,7 +84,7 @@ function initCowCompanion() {
     });
 
     if (cornerBtn) {
-        cornerBtn.addEventListener('click', (e) => {
+        cornerBtn.addEventListener('click', () => {
             const rect = cornerBtn.getBoundingClientRect();
             spawnEmojiBurst(rect.left + rect.width / 2, rect.top);
             showBubble();
@@ -137,121 +115,7 @@ function initMobileMenu() {
 }
 
 /**
- * Dual-discipline Hero Mode Switcher (Profile / Roblox / Web)
- */
-function initHeroModeSwitcher() {
-    const pillButtons = document.querySelectorAll('button[data-hero-mode][aria-pressed]');
-    const allTriggers = document.querySelectorAll('[data-hero-mode]');
-    const subtitleEl = document.getElementById('hero-dynamic-subtitle');
-    const stageProfile = document.getElementById('hero-stage-profile');
-    const stageRoblox = document.getElementById('hero-stage-roblox');
-    const stageWeb = document.getElementById('hero-stage-web');
-
-    if (!allTriggers.length) return;
-
-    const modeCopy = {
-        profile: 'Merakit aplikasi web full-stack (Laravel, Next.js, Express) sekaligus membangun dunia 3D Roblox bernuansa lokal Indonesia—mulai dari horor co-op Setan Panjang: Begu Ganjang hingga map santai Bersantai Sejenak di Danau Toba.',
-        web: 'Membangun aplikasi web full-stack modern yang terpublikasi di GitHub @yoelsiahaan551 & live di Vercel—seperti BradkeryWeb dan sistem Pengaduan Masyarakat.',
-        roblox: 'Mendesain lingkungan 3D & skrip Luau modular berbasis Rojo di Roblox Studio (@yoelaseli): horor survival co-op Setan Panjang: Begu Ganjang (KM 20) dan wisata santai Danau Toba Bersantai Sejenak.',
-    };
-
-    const setActiveMode = (mode) => {
-        pillButtons.forEach((btn) => {
-            const active = btn.dataset.heroMode === mode;
-            btn.setAttribute('aria-pressed', String(active));
-            btn.classList.toggle('bg-[#261B15]', active);
-            btn.classList.toggle('text-[#F7F3EC]', active);
-            btn.classList.toggle('shadow-sm', active);
-            btn.classList.toggle('text-[#6E5A4B]', !active);
-            btn.classList.toggle('hover:text-[#261B15]', !active);
-        });
-
-        if (subtitleEl && modeCopy[mode]) {
-            subtitleEl.textContent = modeCopy[mode];
-        }
-
-        const targets = [
-            { el: stageProfile, show: mode === 'profile' },
-            { el: stageRoblox, show: mode === 'roblox' },
-            { el: stageWeb, show: mode === 'web' },
-        ];
-
-        targets.forEach(({ el, show }) => {
-            if (!el) return;
-            el.classList.toggle('hidden', !show);
-            if (show) {
-                el.classList.remove('animate-bubble-pop');
-                void el.offsetWidth;
-                el.classList.add('animate-bubble-pop');
-            }
-        });
-    };
-
-    allTriggers.forEach((btn) => {
-        btn.addEventListener('click', () => setActiveMode(btn.dataset.heroMode));
-    });
-}
-
-/**
- * Interactive Roblox Studio 3D Map viewport camera switcher in Hero
- */
-function initHeroViewportGallery() {
-    const thumbButtons = document.querySelectorAll('[data-viewport-scene]');
-    const mainImg = document.getElementById('hero-viewport-image');
-    const titleEl = document.getElementById('hero-viewport-title');
-    const coordsEl = document.getElementById('hero-viewport-coords');
-    const lightingEl = document.getElementById('hero-viewport-lighting');
-    const inspectBtn = document.getElementById('hero-viewport-inspect');
-
-    if (!thumbButtons.length || !mainImg) return;
-
-    thumbButtons.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            thumbButtons.forEach((item) => {
-                item.classList.remove('border-[#261B15]', 'bg-[#261B15]', 'text-[#F7F3EC]');
-                item.classList.add('border-[#E4DACB]', 'bg-[#F7F3EC]', 'text-[#5E4B3E]');
-            });
-            btn.classList.remove('border-[#E4DACB]', 'bg-[#F7F3EC]', 'text-[#5E4B3E]');
-            btn.classList.add('border-[#261B15]', 'bg-[#261B15]', 'text-[#F7F3EC]');
-
-            mainImg.style.opacity = '0.35';
-            setTimeout(() => {
-                mainImg.src = btn.dataset.sceneImage;
-                mainImg.alt = btn.dataset.sceneTitle;
-                if (titleEl) titleEl.textContent = btn.dataset.sceneTitle;
-                if (coordsEl) coordsEl.textContent = btn.dataset.sceneCoords;
-                if (lightingEl) lightingEl.textContent = btn.dataset.sceneLighting;
-                if (inspectBtn && btn.dataset.sceneSlug) {
-                    inspectBtn.dataset.openProject = btn.dataset.sceneSlug;
-                }
-                mainImg.style.opacity = '1';
-            }, 140);
-        });
-    });
-}
-
-/**
- * Subtle 3D perspective tilt on hero stage
- */
-function initTiltCards() {
-    if (window.matchMedia('(pointer: coarse)').matches) return;
-
-    document.querySelectorAll('[data-tilt-card]').forEach((card) => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = (e.clientX - rect.left) / rect.width - 0.5;
-            const y = (e.clientY - rect.top) / rect.height - 0.5;
-            card.style.transform = `rotateY(${(x * 5).toFixed(2)}deg) rotateX(${(-y * 5).toFixed(2)}deg)`;
-        });
-
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = 'rotateY(0deg) rotateX(0deg)';
-        });
-    });
-}
-
-/**
- * Interactive project filter tabs (All / Roblox Maps / Web Projects)
+ * Interactive project filter pills (All / Roblox / Web)
  */
 function initProjectFilters() {
     const filterButtons = document.querySelectorAll('[data-project-filter]');
@@ -267,12 +131,9 @@ function initProjectFilters() {
             filterButtons.forEach((item) => {
                 const isActive = item === btn;
                 item.setAttribute('aria-pressed', String(isActive));
-                item.classList.toggle('bg-[#261B15]', isActive);
-                item.classList.toggle('text-[#F7F3EC]', isActive);
-                item.classList.toggle('border-[#261B15]', isActive);
-                item.classList.toggle('bg-[#FDFBF7]', !isActive);
-                item.classList.toggle('text-[#5E4B3E]', !isActive);
-                item.classList.toggle('border-[#E4DACB]', !isActive);
+                item.classList.toggle('bg-[#2D1E17]', isActive);
+                item.classList.toggle('text-[#F6F0E4]', isActive);
+                item.classList.toggle('text-[#5C4638]', !isActive);
             });
 
             let visible = 0;
@@ -287,7 +148,7 @@ function initProjectFilters() {
             });
 
             if (counterEl) {
-                counterEl.textContent = `${visible} Proyek · Geser horizontal →`;
+                counterEl.textContent = `${visible} proyek · geser ke samping untuk lihat semua`;
             }
 
             const track = document.getElementById('projects-carousel');
@@ -300,7 +161,7 @@ function initProjectFilters() {
 }
 
 /**
- * Horizontal Carousel Previous / Next buttons & drag-to-scroll for Projects
+ * Horizontal Carousel Previous / Next buttons for Projects
  */
 function initProjectCarousel() {
     const track = document.getElementById('projects-carousel');
@@ -354,8 +215,8 @@ function initProjectModal() {
         const badgeEl = document.getElementById('modal-badge');
         badgeEl.textContent = project.badge;
         badgeEl.className = isRoblox
-            ? 'inline-flex items-center gap-1.5 rounded-full border border-[#A85D34]/30 bg-[#A85D34]/10 px-3 py-1 font-mono text-xs font-medium text-[#8C4924]'
-            : 'inline-flex items-center gap-1.5 rounded-full border border-[#495E4F]/30 bg-[#495E4F]/10 px-3 py-1 font-mono text-xs font-medium text-[#3B4E40]';
+            ? 'inline-flex items-center gap-1.5 rounded-full bg-[#C46D3B]/15 px-3.5 py-1 text-xs font-semibold text-[#A35428]'
+            : 'inline-flex items-center gap-1.5 rounded-full bg-[#5C735B]/15 px-3.5 py-1 text-xs font-semibold text-[#425741]';
 
         document.getElementById('modal-title').textContent = project.title;
         document.getElementById('modal-subtitle').textContent = project.subtitle;
@@ -367,52 +228,33 @@ function initProjectModal() {
         if (project.image) {
             mediaBox.innerHTML = `
                 <img src="${project.image}" alt="${project.title}" class="h-64 w-full object-cover sm:h-80" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#261B15]/80 via-transparent to-transparent"></div>
-                <div class="absolute bottom-3 left-4 flex items-center gap-2 rounded-full border border-[#F7F3EC]/25 bg-[#261B15]/85 px-3.5 py-1.5 font-mono text-[11px] text-[#F7F3EC] backdrop-blur-md">
-                    <span class="h-2 w-2 rounded-full bg-[#D98B5F]"></span>
-                    OFFICIAL ROBLOX EXPERIENCE · @yoelaseli
-                </div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2D1E17]/75 via-transparent to-transparent"></div>
             `;
         } else if (project.preview_type === 'toba') {
             mediaBox.innerHTML = `
-                <div class="relative flex h-60 w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#3E2C22] via-[#6F4A33] to-[#2B201A] p-6 sm:h-64">
+                <div class="relative flex h-56 w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#4B3427] via-[#935D3E] to-[#2C201A] p-6 sm:h-60">
                     <div class="flex flex-wrap items-center justify-between gap-2 pr-12">
-                        <span class="rounded-full border border-[#F7F3EC]/20 bg-[#261B15]/60 px-3 py-1 font-mono text-[11px] text-[#F2D3B3]">
-                            DANAU TOBA &amp; SAMOSIR · EPSG:32647
-                        </span>
-                        <span class="rounded-full border border-[#F7F3EC]/20 bg-[#261B15]/60 px-3 py-1 font-mono text-[11px] text-[#E6DDD0]">
-                            10,240 × 9,472 STUDS
+                        <span class="rounded-full bg-[#2D1E17]/65 px-3 py-1 text-xs font-semibold text-[#F5D8BA]">
+                            Danau Toba &amp; Samosir · 10.2K Studs
                         </span>
                     </div>
-                    <div class="space-y-1.5 font-mono text-xs text-[#F7F3EC]">
-                        <div class="text-[#F2C69B]">-- Bersantai Sejenak · LakeToba GeographicConfig.luau</div>
-                        <div class="text-[#E6DDD0]">Origin: 2.640338° N, 98.831591° E · Elevasi Danau: 901m ASL</div>
-                        <div class="text-[#D4C4B2]">Sistem: BianglalaLights · Fishing · Kite · HighlandWind · ChillMusicPlayer (20 tracks)</div>
+                    <div class="space-y-1 text-sm text-[#FFFDF8]">
+                        <div class="font-display text-lg font-bold">Bersantai Sejenak · Lake Toba</div>
+                        <div class="text-xs text-[#E8D5C2]">Koordinat asli UTM 47N · Bianglala, Mancing, Layang-layang &amp; 20 Lagu Santai</div>
                     </div>
                 </div>
             `;
         } else {
             mediaBox.innerHTML = `
-                <div class="flex h-56 w-full flex-col justify-between bg-[#261B15] p-6 sm:h-60">
-                    <div class="flex items-center justify-between pr-12">
-                        <div class="flex items-center gap-1.5">
-                            <span class="h-2.5 w-2.5 rounded-full bg-[#C47A5A]"></span>
-                            <span class="h-2.5 w-2.5 rounded-full bg-[#D6A672]"></span>
-                            <span class="h-2.5 w-2.5 rounded-full bg-[#89A08E]"></span>
-                        </div>
-                        <span class="rounded-full border border-[#F7F3EC]/15 bg-[#F7F3EC]/10 px-3 py-1 font-mono text-[11px] text-[#E9DFD1]">
-                            GITHUB · @yoelsiahaan551
+                <div class="flex h-48 w-full flex-col justify-between bg-[#2D1E17] p-6 sm:h-52">
+                    <div class="pr-12">
+                        <span class="rounded-full bg-[#F6F0E4]/15 px-3 py-1 text-xs font-semibold text-[#F5D8BA]">
+                            GitHub · @yoelsiahaan551
                         </span>
                     </div>
-                    <div class="space-y-2 font-mono text-xs text-[#E9DFD1]">
-                        <div class="text-[#DF9C72]">$ git remote show ${project.slug}</div>
-                        <div class="text-[#C7B8A8]">→ Stack: ${(project.tech_stack || []).join(' · ')}</div>
-                        <div class="truncate text-[#C7B8A8]">→ URL: <span class="text-[#F7F3EC]">${project.live_url || 'github.com/yoelsiahaan551'}</span></div>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="h-1.5 rounded-full bg-[#A85D34]/70"></div>
-                        <div class="h-1.5 rounded-full bg-[#89A08E]/60"></div>
-                        <div class="h-1.5 rounded-full bg-[#D6A672]/50"></div>
+                    <div class="space-y-1 text-sm text-[#F6F0E4]">
+                        <div class="font-display text-lg font-bold">${project.title}</div>
+                        <div class="text-xs text-[#D4C3B0]">${(project.tech_stack || []).join(' · ')}</div>
                     </div>
                 </div>
             `;
@@ -422,9 +264,9 @@ function initProjectModal() {
         metricsBox.innerHTML = (project.metrics || [])
             .map(
                 (m) => `
-                <div class="rounded-2xl border border-[#E4DACB] bg-[#F7F3EC] p-3.5">
-                    <div class="font-serif text-2xl leading-none ${isRoblox ? 'text-[#A85D34]' : 'text-[#261B15]'}">${m.value}</div>
-                    <div class="mt-1.5 font-mono text-[10px] uppercase tracking-wider text-[#8B7564]">${m.label}</div>
+                <div class="rounded-2xl bg-[#F6F0E4] p-3.5">
+                    <div class="font-display text-lg font-bold leading-tight ${isRoblox ? 'text-[#C46D3B]' : 'text-[#2D1E17]'}">${m.value}</div>
+                    <div class="mt-0.5 text-[11px] font-medium text-[#8B7160]">${m.label}</div>
                 </div>
             `
             )
@@ -434,7 +276,7 @@ function initProjectModal() {
         stackBox.innerHTML = (project.tech_stack || [])
             .map(
                 (tag) =>
-                    `<span class="rounded-full border border-[#E4DACB] bg-[#F7F3EC] px-3 py-1 font-mono text-xs text-[#5E4B3E]">${tag}</span>`
+                    `<span class="rounded-full bg-[#F3EBDD] px-3 py-1 text-xs font-medium text-[#5C4638]">${tag}</span>`
             )
             .join('');
 
@@ -448,7 +290,7 @@ function initProjectModal() {
                       ? 'Buka Live Website ↗'
                       : 'Lihat Repository GitHub ↗';
                 links.push(
-                    `<a href="${project.live_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border ${isRoblox ? 'border-[#A85D34] bg-[#A85D34] text-[#FDFBF7] hover:bg-[#8C4924]' : 'border-[#495E4F] bg-[#495E4F] text-[#FDFBF7] hover:bg-[#3A4D3F]'} px-4 py-2.5 font-mono text-xs font-semibold transition">${label}</a>`
+                    `<a href="${project.live_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full ${isRoblox ? 'bg-[#C46D3B] hover:bg-[#A35428]' : 'bg-[#5C735B] hover:bg-[#425741]'} px-4 py-2.5 text-xs font-semibold text-[#FFFDF8] transition">${label}</a>`
                 );
             }
             if (project.secondary_url && project.secondary_url.startsWith('http')) {
@@ -456,7 +298,7 @@ function initProjectModal() {
                     ? 'Source Code GitHub ↗'
                     : 'Profil Roblox ↗';
                 links.push(
-                    `<a href="${project.secondary_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-[#D8CBB8] bg-[#F7F3EC] px-4 py-2.5 font-mono text-xs font-medium text-[#261B15] transition hover:border-[#261B15]">${secLabel}</a>`
+                    `<a href="${project.secondary_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#ECE2D0] px-4 py-2.5 text-xs font-semibold text-[#2D1E17] transition hover:bg-[#DFD0B8]">${secLabel}</a>`
                 );
             }
             linksBox.innerHTML = links.join('');
@@ -501,7 +343,7 @@ function initProjectModal() {
 
         const msgField = document.getElementById('inquiry-message');
         if (msgField && !msgField.value.trim()) {
-            msgField.value = `Halo Yoel! Saya tertarik membuat proyek dengan kualitas serupa "${title}". Berikut gambaran konsep saya: `;
+            msgField.value = `Halo Yoel! Aku tertarik bikin proyek kayak "${title}". Konsepnya kurang lebih begini: `;
         }
 
         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
@@ -510,17 +352,11 @@ function initProjectModal() {
 }
 
 /**
- * Scroll-reveal observer for sections & skill progress bars
+ * Smooth organic scroll reveal
  */
 function initScrollReveal() {
     const revealElement = (el) => {
         el.classList.add('is-visible');
-        el.querySelectorAll('.skill-bar-fill').forEach((bar) => {
-            const targetWidth = bar.dataset.level;
-            if (targetWidth) {
-                bar.style.width = `${targetWidth}%`;
-            }
-        });
     };
 
     const observer = new IntersectionObserver(
@@ -546,7 +382,7 @@ function initScrollReveal() {
 }
 
 /**
- * AJAX Laravel Inquiry Form with validation feedback & celebratory emoji burst
+ * AJAX Laravel Inquiry Form with warm ring selection & celebratory confetti
  */
 function initInquiryForm() {
     const form = document.getElementById('inquiry-form');
@@ -562,11 +398,18 @@ function initInquiryForm() {
             const label = radio.closest('label');
             if (!label) return;
             const active = radio.checked;
-            label.classList.toggle('border-[#261B15]', active);
-            label.classList.toggle('bg-[#EFE8DC]', active);
-            label.classList.toggle('shadow-sm', active);
-            label.classList.toggle('border-[#E4DACB]', !active);
-            label.classList.toggle('bg-[#F7F3EC]/60', !active);
+            label.classList.toggle('bg-[#2D1E17]', active);
+            label.classList.toggle('bg-[#FFFDF8]', !active);
+            label.classList.toggle('shadow-md', active);
+            label.querySelectorAll('div').forEach((d, idx) => {
+                if (idx === 0) {
+                    d.classList.toggle('text-[#F6F0E4]', active);
+                    d.classList.toggle('text-[#2D1E17]', !active);
+                } else {
+                    d.classList.toggle('text-[#D4C3B0]', active);
+                    d.classList.toggle('text-[#7A6151]', !active);
+                }
+            });
         });
     };
 
@@ -589,7 +432,7 @@ function initInquiryForm() {
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                 <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
             </svg>
-            <span>Mengirim Brief...</span>
+            <span>Mengirim pesan...</span>
         `;
 
         try {
@@ -614,23 +457,23 @@ function initInquiryForm() {
                         errEl.classList.remove('hidden');
                     }
                 });
-                feedbackBox.className = 'rounded-2xl border border-[#B84A39]/30 bg-[#B84A39]/10 px-4 py-3 text-sm text-[#8F3223]';
-                feedbackBox.textContent = 'Mohon lengkapi beberapa kolom yang masih ditandai merah di bawah.';
+                feedbackBox.className = 'rounded-2xl bg-[#B84A39]/15 px-4 py-3 text-sm font-medium text-[#8F3223]';
+                feedbackBox.textContent = 'Mohon lengkapi kolom yang masih ditandai merah ya.';
                 feedbackBox.classList.remove('hidden');
                 return;
             }
 
             if (!response.ok) {
-                throw new Error(data.message || 'Terjadi kendala saat menyimpan brief.');
+                throw new Error(data.message || 'Terjadi kendala saat menyimpan pesan.');
             }
 
-            feedbackBox.className = 'rounded-2xl border border-[#495E4F]/30 bg-[#495E4F]/10 px-4 py-3.5 text-sm text-[#2F4234]';
+            feedbackBox.className = 'rounded-2xl bg-[#5C735B]/15 px-4 py-3.5 text-sm text-[#2F4234]';
             feedbackBox.innerHTML = `
                 <div class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#495E4F] text-xs text-[#FDFBF7]">✓</span>
+                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#5C735B] text-xs text-[#FFFDF8]">✓</span>
                     <div>
-                        <p class="font-semibold text-[#261B15]">Brief #${data.inquiry_id} berhasil masuk ke database Laravel! 🐮🎉</p>
-                        <p class="mt-0.5 text-xs text-[#495E4F]">${data.message}</p>
+                        <p class="font-bold text-[#2D1E17]">Pesan #${data.inquiry_id} masuk! Makasih banyak 🐮🎉</p>
+                        <p class="mt-0.5 text-xs text-[#425741]">${data.message}</p>
                     </div>
                 </div>
             `;
@@ -646,7 +489,7 @@ function initInquiryForm() {
             form.reset();
             syncServiceCards();
         } catch (err) {
-            feedbackBox.className = 'rounded-2xl border border-[#B84A39]/30 bg-[#B84A39]/10 px-4 py-3 text-sm text-[#8F3223]';
+            feedbackBox.className = 'rounded-2xl bg-[#B84A39]/15 px-4 py-3 text-sm font-medium text-[#8F3223]';
             feedbackBox.textContent = err.message || 'Gagal menghubungi server. Coba lagi sesaat lagi.';
             feedbackBox.classList.remove('hidden');
         } finally {

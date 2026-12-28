@@ -6,109 +6,86 @@
 @source '../js/**/*.js';
 
 @theme {
-    --font-serif: 'Instrument Serif', Georgia, Cambria, 'Times New Roman', serif;
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Fraunces', Georgia, Cambria, serif;
+    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-    --color-cream: #F7F3EC;
-    --color-linen: #FDFBF7;
-    --color-oat: #EFE8DC;
-    --color-sand: #E4DACB;
-    --color-espresso: #261B15;
-    --color-roast: #3B2B22;
-    --color-walnut: #5E4B3E;
-    --color-taupe: #8B7564;
-    --color-cognac: #A85D34;
-    --color-sage: #495E4F;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: #F7F3EC;
-        color: #261B15;
+        background-color: #F6F0E4;
+        color: #2D1E17;
         font-family: var(--font-sans);
     }
 
     body {
-        background-color: #F7F3EC;
-        color: #261B15;
+        background-color: #F6F0E4;
+        color: #2D1E17;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-        background-color: rgba(168, 93, 52, 0.2);
-        color: #261B15;
+        background-color: rgba(196, 109, 59, 0.22);
+        color: #2D1E17;
     }
 }
 
-/* Tactile fine cotton-paper grain texture */
-.paper-grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+/* Soft, tactile paper surfaces — separated by tone & shadow, NOT harsh border lines */
+.surface-ivory {
+    background-color: #FFFDF8;
+    box-shadow: 0 18px 45px -24px rgba(45, 30, 23, 0.14), 0 2px 10px -4px rgba(45, 30, 23, 0.05);
 }
 
-/* Subtle warm architectural drafting grid */
-.bg-editorial-grid {
-    background-size: 56px 56px;
-    background-image:
-        linear-gradient(to right, rgba(94, 75, 62, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(94, 75, 62, 0.055) 1px, transparent 1px);
+.surface-biscuit {
+    background-color: #ECE2D0;
 }
 
-/* Tactile linen card & warm taupe shadows */
-.editorial-card {
-    background-color: #FDFBF7;
-    border: 1px solid #E4DACB;
-    box-shadow: 0 10px 30px -14px rgba(59, 43, 34, 0.09);
+.surface-cocoa {
+    background-color: #2D1E17;
+    color: #F6F0E4;
+    box-shadow: 0 24px 54px -24px rgba(45, 30, 23, 0.38);
 }
 
-.editorial-card-hover {
-    position: relative;
-    transition: border-color 0.3s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+/* Organic Polaroid / Printed Desk Photo Card */
+.polaroid-card {
+    background-color: #FFFDF8;
+    box-shadow:
+        0 26px 55px -24px rgba(45, 30, 23, 0.22),
+        0 6px 18px -6px rgba(45, 30, 23, 0.08);
+    transform: rotate(-1.5deg);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
 }
 
-.editorial-card-hover:hover {
-    border-color: #C7B6A0;
-    transform: translateY(-6px) rotate(-0.35deg);
-    box-shadow: 0 24px 48px -18px rgba(59, 43, 34, 0.17);
+.polaroid-card:hover {
+    transform: rotate(0deg) translateY(-6px);
+    box-shadow:
+        0 34px 68px -26px rgba(45, 30, 23, 0.28),
+        0 10px 24px -8px rgba(45, 30, 23, 0.1);
 }
 
-/* Warm sunlight sheen sweep on project cards */
-.card-sheen::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(115deg, transparent 30%, rgba(253, 251, 247, 0.28) 50%, transparent 70%);
-    transform: translateX(-120%);
-    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+/* Tactile bouncy card hover */
+.card-bouncy {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
-.card-sheen:hover::after {
-    transform: translateX(120%);
+.card-bouncy:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 28px 54px -22px rgba(45, 30, 23, 0.2), 0 4px 12px -4px rgba(45, 30, 23, 0.06);
 }
 
-/* Custom warm scrollbars */
-::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
+/* Tactile playful tag hover */
+.chip-playful {
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
 }
 
-::-webkit-scrollbar-track {
-    background: #F7F3EC;
+.chip-playful:hover {
+    transform: translateY(-3px) rotate(-2deg);
 }
 
-::-webkit-scrollbar-thumb {
-    background: #D5C6B2;
-    border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #B49F86;
-}
-
-/* Hide scrollbar cleanly on horizontal project carousel while keeping swipe/wheel scroll */
+/* Hide horizontal scrollbar on carousel cleanly */
 .no-scrollbar::-webkit-scrollbar {
     display: none;
 }
@@ -118,32 +95,44 @@
     scrollbar-width: none;
 }
 
-/* Scroll reveal animation */
+/* Warm custom page scrollbar */
+::-webkit-scrollbar {
+    width: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #F6F0E4;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #D6C5AE;
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #B99F80;
+}
+
+/* Smooth organic scroll reveal */
 .reveal {
     opacity: 0;
-    transform: translateY(22px) scale(0.985);
-    transition: opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1), transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(20px);
+    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-/* Skill bar progress */
-.skill-bar-fill {
-    width: 0;
-    transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(0);
 }
 
 /* =========================================================
-   PLAYFUL EDITORIAL ANIMATIONS & CUTE MICRO-INTERACTIONS
+   COZY, PLAYFUL & HUMAN ANIMATIONS
    ========================================================= */
 
-@keyframes heroFadeUp {
+@keyframes softEnter {
     0% {
         opacity: 0;
-        transform: translateY(22px);
+        transform: translateY(18px);
     }
     100% {
         opacity: 1;
@@ -151,52 +140,36 @@
     }
 }
 
-.hero-enter-1 { animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
-.hero-enter-2 { animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
-.hero-enter-3 { animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
-.hero-enter-4 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+.hero-enter-1 { animation: softEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+.hero-enter-2 { animation: softEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+.hero-enter-3 { animation: softEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
+.hero-enter-4 { animation: softEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
 
-@keyframes floatGentle {
+@keyframes floatCozy {
     0%, 100% {
-        transform: translateY(0px) rotate(0deg);
+        transform: translateY(0px) rotate(-4deg);
     }
     50% {
-        transform: translateY(-7px) rotate(1.8deg);
+        transform: translateY(-7px) rotate(3deg);
     }
 }
 
-.animate-float-gentle {
-    animation: floatGentle 4.2s ease-in-out infinite;
-}
-
-@keyframes floatReverse {
-    0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-    }
-    50% {
-        transform: translateY(6px) rotate(-2deg);
-    }
-}
-
-.animate-float-reverse {
-    animation: floatReverse 4.8s ease-in-out infinite;
+.animate-float-cozy {
+    animation: floatCozy 4.4s ease-in-out infinite;
 }
 
 @keyframes cowWiggle {
-    0%, 82%, 100% {
+    0%, 80%, 100% {
         transform: rotate(0deg) scale(1);
     }
-    86% {
-        transform: rotate(-14deg) scale(1.12);
+    85% {
+        transform: rotate(-14deg) scale(1.14);
     }
     90% {
-        transform: rotate(12deg) scale(1.12);
+        transform: rotate(12deg) scale(1.14);
     }
-    94% {
-        transform: rotate(-8deg) scale(1.06);
-    }
-    98% {
-        transform: rotate(4deg) scale(1);
+    95% {
+        transform: rotate(-7deg) scale(1.06);
     }
 }
 
@@ -205,51 +178,26 @@
     animation: cowWiggle 3.8s ease-in-out infinite;
 }
 
-.hover-bounce:hover {
-    animation: cowWiggle 0.65s ease-in-out;
-}
-
-@keyframes ambientDrift {
-    0%, 100% {
-        transform: translate(0px, 0px) scale(1);
-    }
-    50% {
-        transform: translate(18px, -14px) scale(1.06);
-    }
-}
-
-.animate-ambient-drift {
-    animation: ambientDrift 11s ease-in-out infinite;
-}
-
-/* Smooth infinite marquee ticker */
-@keyframes marqueeScroll {
-    0% {
-        transform: translateX(0);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
-}
-
-.marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marqueeScroll 28s linear infinite;
-}
-
-.marquee-wrapper:hover .marquee-track {
-    animation-play-state: paused;
-}
-
-/* Danau Toba Bianglala (Ferris Wheel) gentle rotation & Kite breeze sway */
-@keyframes ferrisSpin {
+/* Hand-drawn squiggle highlight under key hero word */
+@keyframes drawSquiggle {
     from {
-        transform: rotate(0deg);
+        stroke-dashoffset: 260;
     }
     to {
-        transform: rotate(360deg);
+        stroke-dashoffset: 0;
     }
+}
+
+.squiggle-path {
+    stroke-dasharray: 260;
+    stroke-dashoffset: 0;
+    animation: drawSquiggle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+/* Danau Toba Bianglala spin & kites sway */
+@keyframes ferrisSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
 .animate-ferris-spin {
@@ -259,12 +207,8 @@
 }
 
 @keyframes kiteSway {
-    0%, 100% {
-        transform: translate(0px, 0px) rotate(-4deg);
-    }
-    50% {
-        transform: translate(5px, -6px) rotate(6deg);
-    }
+    0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
+    50% { transform: translate(5px, -6px) rotate(6deg); }
 }
 
 .animate-kite-sway {
@@ -274,14 +218,8 @@
 }
 
 @keyframes sunGlow {
-    0%, 100% {
-        opacity: 0.85;
-        transform: scale(1);
-    }
-    50% {
-        opacity: 1;
-        transform: scale(1.08);
-    }
+    0%, 100% { opacity: 0.85; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.08); }
 }
 
 .animate-sun-glow {
@@ -290,24 +228,11 @@
     animation: sunGlow 5s ease-in-out infinite;
 }
 
-@keyframes pulseLine {
-    0% {
-        transform: translateX(-100%);
-    }
-    100% {
-        transform: translateX(220%);
-    }
-}
-
-.animate-pulse-line {
-    animation: pulseLine 2.6s linear infinite;
-}
-
-/* Cute floating burst particle spawned on cow click */
+/* Cute emoji burst particles on click */
 @keyframes emojiPopBurst {
     0% {
         opacity: 1;
-        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        transform: translate(0, 0) scale(0.55) rotate(0deg);
     }
     60% {
         opacity: 1;
@@ -327,7 +252,6 @@
     animation: emojiPopBurst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Speech bubble pop-in */
 @keyframes bubblePop {
     0% {
         opacity: 0;
@@ -341,16 +265,6 @@
 
 .animate-bubble-pop {
     animation: bubblePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* 3D perspective stage */
-.perspective-stage {
-    perspective: 1200px;
-}
-
-.tilt-card {
-    transform-style: preserve-3d;
-    transition: transform 0.2s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
