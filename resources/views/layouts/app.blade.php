@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'SIPRAJA — Portal Resmi Pemerintah Kota Nusantara')</title>
     <meta name="description" content="Portal Resmi Pemerintah Kota Nusantara (SIPRAJA). Akses terpadu layanan publik digital, berita resmi pemerintah daerah, transparansi APBD, dokumen regulasi, dan kanal pengaduan masyarakat.">
-    <link rel="canonical" href="https://laravel-porto-eight.vercel.app/">
+    <link rel="canonical" href="https://portal-pemerintahan.vercel.app/">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="SIPRAJA — Portal Resmi Pemerintah Kota Nusantara">

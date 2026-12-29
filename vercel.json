@@ -25,7 +25,7 @@
     ],
     "env": {
         "APP_NAME": "SIPRAJA — Portal Resmi Pemerintah Kota Nusantara",
-        "APP_URL": "https://laravel-porto-eight.vercel.app",
+        "APP_URL": "https://portal-pemerintahan.vercel.app",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
         "APP_CONFIG_CACHE": "/tmp/bootstrap/cache/config.php",
