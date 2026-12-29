@@ -46,7 +46,7 @@
             <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#09182B]/72 via-transparent to-[#09182B]/22"></div>
         </div>
 
-        <div class="relative z-20 mx-auto max-w-7xl px-6 pb-10 pt-16 sm:pt-20 lg:px-8 lg:pt-24">
+        <div class="relative z-20 mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
             <div class="grid items-center gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
                     <div class="inline-flex items-center gap-2 rounded-md border border-[#D4A44C]/50 bg-[#0B1E35]/65 px-3 py-1 text-xs font-medium text-[#F0D496] backdrop-blur-sm">
@@ -125,48 +125,6 @@
                             <span class="text-slate-100">Total pengaduan tercatat di sistem:</span>
                             <span id="total-reports-count" class="font-mono font-semibold text-[#F0D496]">{{ $totalReports }} Laporan Tercatat</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-
-            {{-- Bottom Photographic Banner Controls & Progress Indicators --}}
-            <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center">
-                <p id="hero-slide-caption" class="font-mono text-xs text-slate-200">
-                    {{ $heroSlides[0]['caption'] }}
-                </p>
-
-                <div class="flex items-center gap-3">
-                    <div class="flex items-center gap-2">
-                        @foreach ($heroSlides as $idx => $slide)
-                            <button
-                                type="button"
-                                data-hero-dot="{{ $idx }}"
-                                aria-label="Tampilkan slide {{ $idx + 1 }}"
-                                aria-current="{{ $idx === 0 ? 'true' : 'false' }}"
-                                class="hero-slide-indicator relative h-1.5 w-10 cursor-pointer overflow-hidden rounded-full bg-white/25 transition hover:bg-white/40 {{ $idx === 0 ? 'is-active' : '' }}"
-                            >
-                                <span class="hero-slide-progress-fill absolute inset-0 block rounded-full bg-[#E5BE73]"></span>
-                            </button>
-                        @endforeach
-                    </div>
-
-                    <div class="ml-1 flex items-center gap-1.5">
-                        <button
-                            id="hero-slide-prev"
-                            type="button"
-                            aria-label="Slide sebelumnya"
-                            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#0B1E35]/60 text-xs text-white backdrop-blur-sm transition hover:border-[#E5BE73] hover:bg-[#0F2744]"
-                        >
-                            ←
-                        </button>
-                        <button
-                            id="hero-slide-next"
-                            type="button"
-                            aria-label="Slide berikutnya"
-                            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#0B1E35]/60 text-xs text-white backdrop-blur-sm transition hover:border-[#E5BE73] hover:bg-[#0F2744]"
-                        >
-                            →
-                        </button>
                     </div>
                 </div>
             </div>

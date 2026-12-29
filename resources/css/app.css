@@ -73,24 +73,6 @@
     transform: scale(1.08);
 }
 
-@keyframes slideProgress {
-    from {
-        transform: scaleX(0);
-    }
-    to {
-        transform: scaleX(1);
-    }
-}
-
-.hero-slide-progress-fill {
-    transform-origin: left center;
-    transform: scaleX(0);
-}
-
-.hero-slide-indicator.is-active .hero-slide-progress-fill {
-    animation: slideProgress 6s linear forwards;
-}
-
 @media (prefers-reduced-motion: reduce) {
     .hero-bg-slide img {
         transition: none;
