@@ -6,271 +6,59 @@
 @source '../js/**/*.js';
 
 @theme {
-    --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-    --font-serif: 'Fraunces', Georgia, Cambria, serif;
-    --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-serif: 'Newsreader', Georgia, Cambria, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
     html {
         scroll-behavior: smooth;
-        background-color: #F6F0E4;
-        color: #2D1E17;
+        background-color: #F7F9FC;
+        color: #0F172A;
         font-family: var(--font-sans);
     }
 
     body {
-        background-color: #F6F0E4;
-        color: #2D1E17;
+        background-color: #F7F9FC;
+        color: #0F172A;
         overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
     }
 
     ::selection {
-        background-color: rgba(196, 109, 59, 0.22);
-        color: #2D1E17;
+        background-color: rgba(15, 39, 68, 0.16);
+        color: #0F2744;
     }
 }
 
-/* Soft, tactile paper surfaces — separated by tone & shadow, NOT harsh border lines */
-.surface-ivory {
-    background-color: #FFFDF8;
-    box-shadow: 0 18px 45px -24px rgba(45, 30, 23, 0.14), 0 2px 10px -4px rgba(45, 30, 23, 0.05);
+.gov-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 4px 20px -10px rgba(15, 39, 68, 0.08);
+    transition: border-color 0.22s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 
-.surface-biscuit {
-    background-color: #ECE2D0;
+.gov-card-interactive:hover {
+    border-color: #94A3B8;
+    box-shadow: 0 14px 32px -16px rgba(15, 39, 68, 0.16);
+    transform: translateY(-2px);
 }
 
-.surface-cocoa {
-    background-color: #2D1E17;
-    color: #F6F0E4;
-    box-shadow: 0 24px 54px -24px rgba(45, 30, 23, 0.38);
-}
-
-/* Organic Polaroid / Printed Desk Photo Card */
-.polaroid-card {
-    background-color: #FFFDF8;
-    box-shadow:
-        0 26px 55px -24px rgba(45, 30, 23, 0.22),
-        0 6px 18px -6px rgba(45, 30, 23, 0.08);
-    transform: rotate(-1.5deg);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
-}
-
-.polaroid-card:hover {
-    transform: rotate(0deg) translateY(-6px);
-    box-shadow:
-        0 34px 68px -26px rgba(45, 30, 23, 0.28),
-        0 10px 24px -8px rgba(45, 30, 23, 0.1);
-}
-
-/* Tactile bouncy card hover */
-.card-bouncy {
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
-}
-
-.card-bouncy:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 28px 54px -22px rgba(45, 30, 23, 0.2), 0 4px 12px -4px rgba(45, 30, 23, 0.06);
-}
-
-/* Tactile playful tag hover */
-.chip-playful {
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, color 0.2s ease;
-}
-
-.chip-playful:hover {
-    transform: translateY(-3px) rotate(-2deg);
-}
-
-/* Hide horizontal scrollbar on carousel cleanly */
-.no-scrollbar::-webkit-scrollbar {
-    display: none;
-}
-
-.no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-}
-
-/* Warm custom page scrollbar */
 ::-webkit-scrollbar {
     width: 9px;
+    height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-    background: #F6F0E4;
+    background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #D6C5AE;
+    background: #CBD5E1;
     border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #B99F80;
-}
-
-/* Smooth organic scroll reveal */
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================================================
-   COZY, PLAYFUL & HUMAN ANIMATIONS
-   ========================================================= */
-
-@keyframes softEnter {
-    0% {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.hero-enter-1 { animation: softEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
-.hero-enter-2 { animation: softEnter 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
-.hero-enter-3 { animation: softEnter 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both; }
-.hero-enter-4 { animation: softEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
-
-@keyframes floatCozy {
-    0%, 100% {
-        transform: translateY(0px) rotate(-4deg);
-    }
-    50% {
-        transform: translateY(-7px) rotate(3deg);
-    }
-}
-
-.animate-float-cozy {
-    animation: floatCozy 4.4s ease-in-out infinite;
-}
-
-@keyframes cowWiggle {
-    0%, 80%, 100% {
-        transform: rotate(0deg) scale(1);
-    }
-    85% {
-        transform: rotate(-14deg) scale(1.14);
-    }
-    90% {
-        transform: rotate(12deg) scale(1.14);
-    }
-    95% {
-        transform: rotate(-7deg) scale(1.06);
-    }
-}
-
-.animate-cow-wiggle {
-    display: inline-block;
-    animation: cowWiggle 3.8s ease-in-out infinite;
-}
-
-/* Hand-drawn squiggle highlight under key hero word */
-@keyframes drawSquiggle {
-    from {
-        stroke-dashoffset: 260;
-    }
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
-.squiggle-path {
-    stroke-dasharray: 260;
-    stroke-dashoffset: 0;
-    animation: drawSquiggle 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
-}
-
-/* Danau Toba Bianglala spin & kites sway */
-@keyframes ferrisSpin {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-.animate-ferris-spin {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: ferrisSpin 22s linear infinite;
-}
-
-@keyframes kiteSway {
-    0%, 100% { transform: translate(0px, 0px) rotate(-4deg); }
-    50% { transform: translate(5px, -6px) rotate(6deg); }
-}
-
-.animate-kite-sway {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: kiteSway 3.6s ease-in-out infinite;
-}
-
-@keyframes sunGlow {
-    0%, 100% { opacity: 0.85; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.08); }
-}
-
-.animate-sun-glow {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: sunGlow 5s ease-in-out infinite;
-}
-
-/* Cute emoji burst particles on click */
-@keyframes emojiPopBurst {
-    0% {
-        opacity: 1;
-        transform: translate(0, 0) scale(0.55) rotate(0deg);
-    }
-    60% {
-        opacity: 1;
-    }
-    100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(var(--rot));
-    }
-}
-
-.emoji-burst-particle {
-    position: fixed;
-    z-index: 9999;
-    pointer-events: none;
-    font-size: 18px;
-    line-height: 1;
-    animation: emojiPopBurst 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes bubblePop {
-    0% {
-        opacity: 0;
-        transform: translateY(8px) scale(0.92);
-    }
-    100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.animate-bubble-pop {
-    animation: bubblePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
+    background: #94A3B8;
 }

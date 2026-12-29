@@ -1,57 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-    initMobileMenu();
-    initCowCompanion();
-    initProjectCarousel();
-    initProjectModal();
-    initScrollReveal();
-    initInquiryForm();
+    initMobileNav();
+    initServiceSearchAndFilter();
+    initServiceModal();
+    initArticleModal();
+    initReportSubmission();
+    initTicketTracker();
 });
 
-/**
- * Cute floating emoji burst animation on click
- */
-function spawnEmojiBurst(x, y, emojis = ['🐮', '✨', '☕', '🐄', '⭐']) {
-    const count = 9;
-    for (let i = 0; i < count; i++) {
-        const span = document.createElement('span');
-        span.className = 'emoji-burst-particle';
-        span.textContent = emojis[i % emojis.length];
-        span.style.left = `${x}px`;
-        span.style.top = `${y}px`;
-
-        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
-        const dist = 42 + Math.random() * 58;
-        const tx = Math.cos(angle) * dist;
-        const ty = Math.sin(angle) * dist - 34;
-        const rot = `${Math.round((Math.random() - 0.5) * 55)}deg`;
-
-        span.style.setProperty('--tx', `${tx.toFixed(1)}px`);
-        span.style.setProperty('--ty', `${ty.toFixed(1)}px`);
-        span.style.setProperty('--rot', rot);
-
-        document.body.appendChild(span);
-        setTimeout(() => span.remove(), 980);
-    }
-}
-
-/**
- * Playful emoji burst when clicking the small Polaroid cow sticker
- */
-function initCowCompanion() {
-    document.querySelectorAll('[data-cow-trigger]').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const cx = e.clientX || rect.left + rect.width / 2;
-            const cy = e.clientY || rect.top + rect.height / 2;
-            spawnEmojiBurst(cx, cy);
-        });
-    });
-}
-
-/**
- * Mobile navigation drawer toggle
- */
-function initMobileMenu() {
+function initMobileNav() {
     const btn = document.getElementById('mobile-menu-btn');
     const drawer = document.getElementById('mobile-menu-drawer');
     if (!btn || !drawer) return;
@@ -70,154 +26,84 @@ function initMobileMenu() {
     });
 }
 
-/**
- * Horizontal Carousel Previous / Next buttons for Projects
- */
-function initProjectCarousel() {
-    const track = document.getElementById('projects-carousel');
-    const prevBtn = document.getElementById('carousel-prev');
-    const nextBtn = document.getElementById('carousel-next');
-    if (!track || !prevBtn || !nextBtn) return;
+function initServiceSearchAndFilter() {
+    const searchInput = document.getElementById('service-search-input');
+    const cards = document.querySelectorAll('[data-service-card]');
+    const emptyState = document.getElementById('service-empty-state');
+    const countLabel = document.getElementById('service-count-label');
 
-    const getStep = () => {
-        const firstVisible = track.querySelector('[data-project-card]:not(.hidden)');
-        return firstVisible ? firstVisible.getBoundingClientRect().width + 24 : 380;
+    if (!cards.length) return;
+
+    const applyFilter = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        let visible = 0;
+
+        cards.forEach((card) => {
+            const haystack = (card.dataset.searchText || '').toLowerCase();
+            const match = q === '' || haystack.includes(q);
+            card.classList.toggle('hidden', !match);
+            if (match) visible += 1;
+        });
+
+        if (emptyState) emptyState.classList.toggle('hidden', visible > 0);
+        if (countLabel) countLabel.textContent = `Menampilkan ${visible} dari ${cards.length} layanan resmi`;
     };
 
-    const updateButtons = () => {
-        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-        prevBtn.disabled = track.scrollLeft <= 4;
-        nextBtn.disabled = track.scrollLeft >= maxScroll - 4 || maxScroll <= 4;
-    };
+    searchInput?.addEventListener('input', applyFilter);
 
-    prevBtn.addEventListener('click', () => {
-        track.scrollBy({ left: -getStep(), behavior: 'smooth' });
+    // Quick hero search jumps directly to layanan section and filters
+    const heroSearchForm = document.getElementById('hero-search-form');
+    const heroSearchInput = document.getElementById('hero-search-input');
+    heroSearchForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (searchInput && heroSearchInput) {
+            searchInput.value = heroSearchInput.value;
+            applyFilter();
+        }
+        document.getElementById('layanan')?.scrollIntoView({ behavior: 'smooth' });
     });
-
-    nextBtn.addEventListener('click', () => {
-        track.scrollBy({ left: getStep(), behavior: 'smooth' });
-    });
-
-    track.addEventListener('scroll', updateButtons, { passive: true });
-    window.addEventListener('resize', updateButtons);
-    updateButtons();
 }
 
-/**
- * Case study modal for inspecting project details
- */
-function initProjectModal() {
-    const modal = document.getElementById('project-modal');
-    const backdrop = document.getElementById('project-modal-backdrop');
-    const closeBtn = document.getElementById('project-modal-close');
-    const orderBtn = document.getElementById('modal-order-similar');
+function initServiceModal() {
+    const modal = document.getElementById('service-modal');
+    const backdrop = document.getElementById('service-modal-backdrop');
+    const closeBtn = document.getElementById('service-modal-close');
+    const servicesMap = window.__PORTAL_SERVICES__ || {};
 
     if (!modal) return;
 
-    const projectsMap = window.__PORTFOLIO_PROJECTS__ || {};
-
     const openModal = (slug) => {
-        const project = projectsMap[slug];
-        if (!project) return;
+        const svc = servicesMap[slug];
+        if (!svc) return;
 
-        const isRoblox = project.category === 'roblox';
+        document.getElementById('svc-modal-code').textContent = `${svc.code} · ${svc.department}`;
+        document.getElementById('svc-modal-name').textContent = svc.name;
+        document.getElementById('svc-modal-desc').textContent = svc.description;
+        document.getElementById('svc-modal-time').textContent = svc.processing_time;
+        document.getElementById('svc-modal-fee').textContent = svc.fee_info;
+        document.getElementById('svc-modal-channel').textContent = svc.channel;
 
-        const badgeEl = document.getElementById('modal-badge');
-        badgeEl.textContent = project.badge;
-        badgeEl.className = isRoblox
-            ? 'inline-flex items-center gap-1.5 rounded-full bg-[#C46D3B]/15 px-3.5 py-1 text-xs font-semibold text-[#A35428]'
-            : 'inline-flex items-center gap-1.5 rounded-full bg-[#5C735B]/15 px-3.5 py-1 text-xs font-semibold text-[#425741]';
-
-        document.getElementById('modal-title').textContent = project.title;
-        document.getElementById('modal-subtitle').textContent = project.subtitle;
-        document.getElementById('modal-description').textContent = project.description;
-        document.getElementById('modal-challenge').textContent = project.challenge;
-        document.getElementById('modal-solution').textContent = project.solution;
-
-        const mediaBox = document.getElementById('modal-media');
-        if (project.image) {
-            mediaBox.innerHTML = `
-                <img src="${project.image}" alt="${project.title}" class="h-64 w-full object-cover sm:h-80" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2D1E17]/75 via-transparent to-transparent"></div>
-            `;
-        } else if (project.preview_type === 'toba') {
-            mediaBox.innerHTML = `
-                <div class="relative flex h-56 w-full flex-col justify-between overflow-hidden bg-gradient-to-b from-[#4B3427] via-[#935D3E] to-[#2C201A] p-6 sm:h-60">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pr-12">
-                        <span class="rounded-full bg-[#2D1E17]/65 px-3 py-1 text-xs font-semibold text-[#F5D8BA]">
-                            Danau Toba &amp; Samosir · 10.2K Studs
-                        </span>
-                    </div>
-                    <div class="space-y-1 text-sm text-[#FFFDF8]">
-                        <div class="font-display text-lg font-bold">Bersantai Sejenak · Lake Toba</div>
-                        <div class="text-xs text-[#E8D5C2]">Koordinat asli UTM 47N · Bianglala, Mancing, Layang-layang &amp; 20 Lagu Santai</div>
-                    </div>
-                </div>
-            `;
-        } else {
-            mediaBox.innerHTML = `
-                <div class="flex h-48 w-full flex-col justify-between bg-[#2D1E17] p-6 sm:h-52">
-                    <div class="pr-12">
-                        <span class="rounded-full bg-[#F6F0E4]/15 px-3 py-1 text-xs font-semibold text-[#F5D8BA]">
-                            GitHub · @yoelsiahaan551
-                        </span>
-                    </div>
-                    <div class="space-y-1 text-sm text-[#F6F0E4]">
-                        <div class="font-display text-lg font-bold">${project.title}</div>
-                        <div class="text-xs text-[#D4C3B0]">${(project.tech_stack || []).join(' · ')}</div>
-                    </div>
-                </div>
-            `;
-        }
-
-        const metricsBox = document.getElementById('modal-metrics');
-        metricsBox.innerHTML = (project.metrics || [])
+        document.getElementById('svc-modal-req').innerHTML = (svc.requirements || [])
             .map(
-                (m) => `
-                <div class="rounded-2xl bg-[#F6F0E4] p-3.5">
-                    <div class="font-display text-lg font-bold leading-tight ${isRoblox ? 'text-[#C46D3B]' : 'text-[#2D1E17]'}">${m.value}</div>
-                    <div class="mt-0.5 text-[11px] font-medium text-[#8B7160]">${m.label}</div>
-                </div>
+                (req) => `
+                <li class="flex items-start gap-2.5 text-sm text-slate-700">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#B8862D]"></span>
+                    <span>${req}</span>
+                </li>
             `
             )
             .join('');
 
-        const stackBox = document.getElementById('modal-tech-stack');
-        stackBox.innerHTML = (project.tech_stack || [])
+        document.getElementById('svc-modal-steps').innerHTML = (svc.steps || [])
             .map(
-                (tag) =>
-                    `<span class="rounded-full bg-[#F3EBDD] px-3 py-1 text-xs font-medium text-[#5C4638]">${tag}</span>`
+                (step, idx) => `
+                <li class="flex items-start gap-3 text-sm text-slate-700">
+                    <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0F2744] font-mono text-xs font-semibold text-white">${idx + 1}</span>
+                    <span class="pt-0.5">${step}</span>
+                </li>
+            `
             )
             .join('');
-
-        const linksBox = document.getElementById('modal-links');
-        if (linksBox) {
-            const links = [];
-            if (project.live_url && project.live_url.startsWith('http')) {
-                const label = project.live_url.includes('roblox.com')
-                    ? 'Main di Roblox ↗'
-                    : project.live_url.includes('vercel.app')
-                      ? 'Buka Live Website ↗'
-                      : 'Lihat Repository GitHub ↗';
-                links.push(
-                    `<a href="${project.live_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full ${isRoblox ? 'bg-[#C46D3B] hover:bg-[#A35428]' : 'bg-[#5C735B] hover:bg-[#425741]'} px-4 py-2.5 text-xs font-semibold text-[#FFFDF8] transition">${label}</a>`
-                );
-            }
-            if (project.secondary_url && project.secondary_url.startsWith('http')) {
-                const secLabel = project.secondary_url.includes('github.com')
-                    ? 'Source Code GitHub ↗'
-                    : 'Profil Roblox ↗';
-                links.push(
-                    `<a href="${project.secondary_url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-[#ECE2D0] px-4 py-2.5 text-xs font-semibold text-[#2D1E17] transition hover:bg-[#DFD0B8]">${secLabel}</a>`
-                );
-            }
-            linksBox.innerHTML = links.join('');
-        }
-
-        if (orderBtn) {
-            orderBtn.dataset.targetService = isRoblox ? 'roblox_map' : 'web_app';
-            orderBtn.dataset.targetTitle = project.title;
-        }
 
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
@@ -228,103 +114,68 @@ function initProjectModal() {
         document.body.style.overflow = '';
     };
 
-    document.querySelectorAll('[data-open-project]').forEach((trigger) => {
-        trigger.addEventListener('click', () => openModal(trigger.dataset.openProject));
+    document.querySelectorAll('[data-open-service]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openService));
     });
 
     closeBtn?.addEventListener('click', closeModal);
     backdrop?.addEventListener('click', closeModal);
     window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-            closeModal();
-        }
-    });
-
-    orderBtn?.addEventListener('click', () => {
-        const service = orderBtn.dataset.targetService;
-        const title = orderBtn.dataset.targetTitle;
-        closeModal();
-
-        const radio = document.querySelector(`input[name="service_type"][value="${service}"]`);
-        if (radio) {
-            radio.checked = true;
-            radio.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-
-        const msgField = document.getElementById('inquiry-message');
-        if (msgField && !msgField.value.trim()) {
-            msgField.value = `Halo Yoel! Aku tertarik bikin proyek kayak "${title}". Konsepnya kurang lebih begini: `;
-        }
-
-        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-        setTimeout(() => msgField?.focus(), 600);
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
 }
 
-/**
- * Smooth organic scroll reveal
- */
-function initScrollReveal() {
-    const revealElement = (el) => {
-        el.classList.add('is-visible');
+function initArticleModal() {
+    const modal = document.getElementById('article-modal');
+    const backdrop = document.getElementById('article-modal-backdrop');
+    const closeBtn = document.getElementById('article-modal-close');
+    const articlesMap = window.__PORTAL_ARTICLES__ || {};
+
+    if (!modal) return;
+
+    const openModal = (slug) => {
+        const art = articlesMap[slug];
+        if (!art) return;
+
+        document.getElementById('art-modal-meta').textContent = `${art.release_number} · ${art.category}`;
+        document.getElementById('art-modal-title').textContent = art.title;
+        document.getElementById('art-modal-unit').textContent = `${art.author_unit} · Dipublikasikan ${art.published_label}`;
+
+        const paragraphs = String(art.body || '')
+            .split(/\n\s*\n/)
+            .filter(Boolean)
+            .map((p) => `<p class="text-sm leading-relaxed text-slate-700 sm:text-base">${p}</p>`)
+            .join('');
+        document.getElementById('art-modal-body').innerHTML = paragraphs;
+
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
     };
 
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
-                    revealElement(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.01, rootMargin: '120px 0px 120px 0px' }
-    );
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
+    };
 
-    document.querySelectorAll('.reveal').forEach((el) => {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 120) {
-            revealElement(el);
-        } else {
-            observer.observe(el);
-        }
+    document.querySelectorAll('[data-open-article]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openArticle));
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    backdrop?.addEventListener('click', closeModal);
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
     });
 }
 
-/**
- * AJAX Laravel Inquiry Form with warm ring selection & celebratory confetti
- */
-function initInquiryForm() {
-    const form = document.getElementById('inquiry-form');
+function initReportSubmission() {
+    const form = document.getElementById('citizen-report-form');
     if (!form) return;
 
-    const submitBtn = document.getElementById('inquiry-submit-btn');
-    const feedbackBox = document.getElementById('inquiry-feedback');
-    const countBadge = document.getElementById('inquiry-count-badge');
-
-    const serviceRadios = form.querySelectorAll('input[name="service_type"]');
-    const syncServiceCards = () => {
-        serviceRadios.forEach((radio) => {
-            const label = radio.closest('label');
-            if (!label) return;
-            const active = radio.checked;
-            label.classList.toggle('bg-[#2D1E17]', active);
-            label.classList.toggle('bg-[#FFFDF8]', !active);
-            label.classList.toggle('shadow-md', active);
-            label.querySelectorAll('div').forEach((d, idx) => {
-                if (idx === 0) {
-                    d.classList.toggle('text-[#F6F0E4]', active);
-                    d.classList.toggle('text-[#2D1E17]', !active);
-                } else {
-                    d.classList.toggle('text-[#D4C3B0]', active);
-                    d.classList.toggle('text-[#7A6151]', !active);
-                }
-            });
-        });
-    };
-
-    serviceRadios.forEach((r) => r.addEventListener('change', syncServiceCards));
-    syncServiceCards();
+    const submitBtn = document.getElementById('report-submit-btn');
+    const feedback = document.getElementById('report-feedback');
+    const totalBadge = document.getElementById('total-reports-count');
+    const trackInput = document.getElementById('track-ticket-input');
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -333,20 +184,13 @@ function initInquiryForm() {
             el.textContent = '';
             el.classList.add('hidden');
         });
-        feedbackBox.classList.add('hidden');
+        feedback.classList.add('hidden');
 
-        const originalBtnHtml = submitBtn.innerHTML;
+        const originalText = submitBtn.textContent;
         submitBtn.disabled = true;
-        submitBtn.innerHTML = `
-            <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z"></path>
-            </svg>
-            <span>Mengirim pesan...</span>
-        `;
+        submitBtn.textContent = 'Mencatat Laporan...';
 
         try {
-            const formData = new FormData(form);
             const response = await fetch(form.action, {
                 method: 'POST',
                 headers: {
@@ -354,7 +198,7 @@ function initInquiryForm() {
                     'X-Requested-With': 'XMLHttpRequest',
                     'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value,
                 },
-                body: formData,
+                body: new FormData(form),
             });
 
             const data = await response.json();
@@ -367,44 +211,106 @@ function initInquiryForm() {
                         errEl.classList.remove('hidden');
                     }
                 });
-                feedbackBox.className = 'rounded-2xl bg-[#B84A39]/15 px-4 py-3 text-sm font-medium text-[#8F3223]';
-                feedbackBox.textContent = 'Mohon lengkapi kolom yang masih ditandai merah ya.';
-                feedbackBox.classList.remove('hidden');
+                feedback.className = 'rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800';
+                feedback.textContent = 'Mohon periksa kembali kolom formulir yang masih perlu dilengkapi.';
+                feedback.classList.remove('hidden');
                 return;
             }
 
             if (!response.ok) {
-                throw new Error(data.message || 'Terjadi kendala saat menyimpan pesan.');
+                throw new Error(data.message || 'Gagal mencatat laporan.');
             }
 
-            feedbackBox.className = 'rounded-2xl bg-[#5C735B]/15 px-4 py-3.5 text-sm text-[#2F4234]';
-            feedbackBox.innerHTML = `
-                <div class="flex items-start gap-3">
-                    <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#5C735B] text-xs text-[#FFFDF8]">✓</span>
-                    <div>
-                        <p class="font-bold text-[#2D1E17]">Pesan #${data.inquiry_id} masuk! Makasih banyak 🐮🎉</p>
-                        <p class="mt-0.5 text-xs text-[#425741]">${data.message}</p>
-                    </div>
-                </div>
+            feedback.className = 'rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900';
+            feedback.innerHTML = `
+                <div class="font-semibold text-emerald-950">Laporan Resmi Terdaftar — Nomor Tiket: <span class="font-mono underline">${data.ticket_code}</span></div>
+                <p class="mt-1 text-xs text-emerald-800">${data.message}</p>
+                <p class="mt-1 text-xs text-emerald-900">Unit Penanggung Jawab: <strong>${data.assigned_unit}</strong></p>
             `;
-            feedbackBox.classList.remove('hidden');
+            feedback.classList.remove('hidden');
 
-            const btnRect = submitBtn.getBoundingClientRect();
-            spawnEmojiBurst(btnRect.left + btnRect.width / 2, btnRect.top, ['🎉', '🐮', '✨', '🚀', '☕']);
+            if (totalBadge && typeof data.total_reports !== 'undefined') {
+                totalBadge.textContent = `${data.total_reports} Laporan Tercatat`;
+            }
 
-            if (countBadge && typeof data.total_inquiries !== 'undefined') {
-                countBadge.textContent = `${data.total_inquiries} Brief Tersimpan`;
+            if (trackInput && data.ticket_code) {
+                trackInput.value = data.ticket_code;
             }
 
             form.reset();
-            syncServiceCards();
         } catch (err) {
-            feedbackBox.className = 'rounded-2xl bg-[#B84A39]/15 px-4 py-3 text-sm font-medium text-[#8F3223]';
-            feedbackBox.textContent = err.message || 'Gagal menghubungi server. Coba lagi sesaat lagi.';
-            feedbackBox.classList.remove('hidden');
+            feedback.className = 'rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800';
+            feedback.textContent = err.message || 'Terjadi gangguan jaringan. Silakan coba kembali.';
+            feedback.classList.remove('hidden');
         } finally {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = originalBtnHtml;
+            submitBtn.textContent = originalText;
         }
+    });
+}
+
+function initTicketTracker() {
+    const form = document.getElementById('ticket-tracker-form');
+    const input = document.getElementById('track-ticket-input');
+    const resultBox = document.getElementById('ticket-tracker-result');
+
+    if (!form || !input || !resultBox) return;
+
+    const statusBadgeClass = (status) => {
+        if (status === 'selesai') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+        if (status === 'dalam_penanganan') return 'bg-amber-50 text-amber-800 border-amber-200';
+        return 'bg-slate-100 text-slate-800 border-slate-200';
+    };
+
+    const runLookup = async (code) => {
+        const cleanCode = code.trim().toUpperCase();
+        if (!cleanCode) return;
+
+        resultBox.className = 'mt-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-xs text-slate-600';
+        resultBox.textContent = `Memeriksa nomor tiket ${cleanCode}...`;
+        resultBox.classList.remove('hidden');
+
+        try {
+            const res = await fetch(`${form.action}?kode=${encodeURIComponent(cleanCode)}`, {
+                headers: { Accept: 'application/json' },
+            });
+            const data = await res.json();
+
+            if (!res.ok || !data.found) {
+                resultBox.className = 'mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-800';
+                resultBox.textContent = data.message || 'Nomor tiket tidak ditemukan.';
+                return;
+            }
+
+            const r = data.report;
+            resultBox.className = 'mt-4 rounded-lg border border-slate-200 bg-white p-4 text-left shadow-xs';
+            resultBox.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                    <span class="font-mono text-xs font-semibold text-[#0F2744]">${r.ticket_code}</span>
+                    <span class="rounded-md border px-2.5 py-0.5 text-[11px] font-semibold ${statusBadgeClass(r.status)}">${r.status_label}</span>
+                </div>
+                <h4 class="mt-3 text-sm font-bold text-slate-900">${r.subject}</h4>
+                <p class="mt-1 text-xs text-slate-600">${r.district} · ${r.assigned_unit}</p>
+                <div class="mt-3 rounded-md bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+                    <span class="font-semibold text-slate-900">Catatan Resmi Petugas:</span> ${r.official_note || 'Sedang ditinjau.'}
+                </div>
+                <p class="mt-2 font-mono text-[11px] text-slate-500">Tercatat: ${r.created_at}</p>
+            `;
+        } catch {
+            resultBox.className = 'mt-4 rounded-lg border border-red-200 bg-red-50 p-4 text-xs text-red-800';
+            resultBox.textContent = 'Gagal memeriksa status tiket. Silakan coba sesaat lagi.';
+        }
+    };
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runLookup(input.value);
+    });
+
+    document.querySelectorAll('[data-sample-ticket]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            input.value = btn.dataset.sampleTicket;
+            runLookup(btn.dataset.sampleTicket);
+        });
     });
 }

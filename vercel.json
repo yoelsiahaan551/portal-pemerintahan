@@ -15,10 +15,6 @@
             "dest": "/build/$1"
         },
         {
-            "src": "/images/(.*)",
-            "dest": "/images/$1"
-        },
-        {
             "src": "/(favicon\\.ico|robots\\.txt)",
             "dest": "/$1"
         },
@@ -28,7 +24,7 @@
         }
     ],
     "env": {
-        "APP_NAME": "Yoel Siahaan Portfolio",
+        "APP_NAME": "SIPRAJA — Portal Resmi Pemerintah Kota Nusantara",
         "APP_URL": "https://laravel-porto-eight.vercel.app",
         "APP_ENV": "production",
         "APP_DEBUG": "false",
