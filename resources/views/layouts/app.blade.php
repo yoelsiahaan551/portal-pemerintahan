@@ -59,27 +59,6 @@
         </footer>
     </div>
 
-    {{-- Cute Interactive Corner Cow Mascot Companion --}}
-    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
-        <div
-            id="cow-corner-bubble"
-            class="hidden max-w-[240px] rounded-2xl rounded-br-sm bg-[#FFFDF8] px-4 py-3 text-xs font-medium leading-relaxed text-[#2D1E17] shadow-xl shadow-[#2D1E17]/15"
-        >
-            <p id="cow-corner-text"></p>
-        </div>
-
-        <button
-            id="cow-corner-btn"
-            type="button"
-            aria-label="Sapa maskot sapi lucu Yoel"
-            title="Klik aku! Moo~"
-            class="group flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[#2D1E17] px-4 text-sm font-semibold text-[#F6F0E4] shadow-lg shadow-[#2D1E17]/20 transition hover:-translate-y-1 hover:bg-[#C46D3B]"
-        >
-            <span class="animate-cow-wiggle text-lg">🐮</span>
-            <span class="hidden text-xs font-semibold sm:inline">Moo~</span>
-        </button>
-    </div>
-
     @stack('scripts')
 </body>
 </html>

@@ -35,60 +35,17 @@ function spawnEmojiBurst(x, y, emojis = ['🐮', '✨', '☕', '🐄', '⭐']) {
 }
 
 /**
- * Interactive Cute Cow Mascot Companion & Sticker Reactions
+ * Playful emoji burst when clicking the small Polaroid cow sticker
  */
 function initCowCompanion() {
-    const cowTriggers = document.querySelectorAll('[data-cow-trigger]');
-    const cornerBtn = document.getElementById('cow-corner-btn');
-    const cornerBubble = document.getElementById('cow-corner-bubble');
-    const cornerText = document.getElementById('cow-corner-text');
-
-    const lines = [
-        'Moo! Jangan lupa ngopi dulu ☕🐮',
-        'Berani main Setan Panjang sendirian? 👻🚂',
-        'Laravel 13 + Tailwind v4, sat-set anti lemot! 🚀',
-        'Capek ngoding? Santai dulu di Danau Toba 🌊🎡',
-        '100% bebas bug... kayaknya sih 🐮✨',
-        'Geser kartu karyaku ke samping buat lihat semuanya ya 💻',
-        'Mau kolaborasi web atau map Roblox? Gas kirim pesan! 💌',
-    ];
-
-    let lineIdx = 0;
-    let hideTimer = null;
-
-    const showBubble = (customMsg = null) => {
-        if (!cornerBubble || !cornerText) return;
-        cornerText.textContent = customMsg || lines[lineIdx % lines.length];
-        lineIdx += 1;
-
-        cornerBubble.classList.remove('hidden');
-        cornerBubble.classList.remove('animate-bubble-pop');
-        void cornerBubble.offsetWidth;
-        cornerBubble.classList.add('animate-bubble-pop');
-
-        if (hideTimer) clearTimeout(hideTimer);
-        hideTimer = setTimeout(() => {
-            cornerBubble.classList.add('hidden');
-        }, 4200);
-    };
-
-    cowTriggers.forEach((btn) => {
+    document.querySelectorAll('[data-cow-trigger]').forEach((btn) => {
         btn.addEventListener('click', (e) => {
             const rect = btn.getBoundingClientRect();
             const cx = e.clientX || rect.left + rect.width / 2;
             const cy = e.clientY || rect.top + rect.height / 2;
             spawnEmojiBurst(cx, cy);
-            showBubble(btn.dataset.cowMessage || null);
         });
     });
-
-    if (cornerBtn) {
-        cornerBtn.addEventListener('click', () => {
-            const rect = cornerBtn.getBoundingClientRect();
-            spawnEmojiBurst(rect.left + rect.width / 2, rect.top);
-            showBubble();
-        });
-    }
 }
 
 /**

@@ -59,8 +59,7 @@
             <button
                 type="button"
                 data-cow-trigger
-                data-cow-message="Moo!! Halo, kenalan yuk sama Yoel 🐮✨"
-                title="Klik aku buat kejutan lucu!"
+                title="Moo!"
                 class="animate-float-cozy absolute -right-4 -top-4 z-30 flex cursor-pointer items-center gap-1.5 rounded-full bg-[#FFFDF8] px-4 py-2 text-xs font-bold text-[#2D1E17] shadow-lg shadow-[#2D1E17]/15 transition hover:scale-110"
             >
                 <span class="text-base">🐮</span>
@@ -85,14 +84,12 @@
                         <p class="font-serif text-xl font-semibold leading-tight text-[#2D1E17]">Yoel Siahaan 🐄</p>
                         <p class="mt-0.5 text-xs text-[#7A6151]">Web Dev · Roblox Studio</p>
                     </div>
-                    <button
-                        type="button"
-                        data-cow-trigger
-                        data-cow-message="Hai juga! Makasih udah mampir ke portoku ☕🐮"
-                        class="cursor-pointer rounded-full bg-[#F3EBDD] px-3.5 py-1.5 text-xs font-semibold text-[#4A3529] transition hover:scale-105 hover:bg-[#2D1E17] hover:text-[#F6F0E4]"
+                    <a
+                        href="#contact"
+                        class="rounded-full bg-[#F3EBDD] px-3.5 py-1.5 text-xs font-semibold text-[#4A3529] transition hover:scale-105 hover:bg-[#2D1E17] hover:text-[#F6F0E4]"
                     >
                         Say hi 👋
-                    </button>
+                    </a>
                 </div>
             </div>
         </div>
