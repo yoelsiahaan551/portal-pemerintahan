@@ -24,10 +24,7 @@
                     class="h-12 w-12 object-contain"
                 >
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="font-serif text-lg font-semibold leading-none tracking-tight text-[#0F2744] sm:text-xl">SIPRAJA</span>
-                        <span class="hidden rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-medium text-slate-600 sm:inline-block">go.id</span>
-                    </div>
+                    <span class="block font-serif text-lg font-semibold leading-none tracking-tight text-[#0F2744] sm:text-xl">SIPRAJA</span>
                     <p class="mt-0.5 text-[11px] font-medium text-slate-500">Pemerintah Kota Nusantara</p>
                 </div>
             </a>

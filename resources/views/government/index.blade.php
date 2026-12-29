@@ -3,28 +3,65 @@
 @section('title', 'SIPRAJA — Portal Resmi Pemerintah Kota Nusantara')
 
 @section('content')
-    {{-- 1. SOVEREIGN CIVIC HERO --}}
-    <section id="beranda" class="relative overflow-hidden bg-[#0F2744] text-white">
-        {{-- Subtle geometric architectural line watermark (restrained, official) --}}
-        <div class="pointer-events-none absolute inset-0 opacity-[0.07]" style="background-image: radial-gradient(#FFFFFF 1px, transparent 1px); background-size: 28px 28px;"></div>
-        <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#B8862D]/20 blur-3xl"></div>
+    {{-- 1. SOVEREIGN CIVIC HERO WITH AUTO-SLIDING PHOTOGRAPHIC BANNER --}}
+    @php
+        $heroSlides = [
+            [
+                'image' => '/images/hero/balai-kota.jpg',
+                'alt' => 'Balai Kota dan Alun-Alun Pemerintah Kota Nusantara pada sore hari',
+                'caption' => '01 / 03 · Balai Kota & Alun-Alun Nusantara',
+            ],
+            [
+                'image' => '/images/hero/infrastruktur-kota.jpg',
+                'alt' => 'Koridor infrastruktur modern dan transportasi publik Kota Nusantara',
+                'caption' => '02 / 03 · Pembangunan Infrastruktur & Transportasi Daerah',
+            ],
+            [
+                'image' => '/images/hero/pelayanan-publik.jpg',
+                'alt' => 'Interior Mal Pelayanan Publik Terpadu Kota Nusantara',
+                'caption' => '03 / 03 · Mal Pelayanan Publik Terpadu Satu Pintu',
+            ],
+        ];
+    @endphp
+    <section id="beranda" class="relative overflow-hidden bg-[#0B1E35] text-white">
+        {{-- Auto-Sliding Ken Burns Photographic Backgrounds --}}
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            @foreach ($heroSlides as $idx => $slide)
+                <div
+                    data-hero-slide
+                    data-slide-caption="{{ $slide['caption'] }}"
+                    aria-hidden="{{ $idx === 0 ? 'false' : 'true' }}"
+                    class="hero-bg-slide {{ $idx === 0 ? 'is-active' : '' }}"
+                >
+                    <img
+                        src="{{ $slide['image'] }}"
+                        alt="{{ $slide['alt'] }}"
+                        class="h-full w-full object-cover"
+                    >
+                </div>
+            @endforeach
 
-        <div class="relative mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8 lg:py-24">
+            {{-- Authoritative Sovereign Navy Scrim for High-Contrast Editorial Readability --}}
+            <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#09182B]/92 via-[#0F2744]/78 to-[#0B1E35]/58"></div>
+            <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#09182B]/85 via-transparent to-[#09182B]/35"></div>
+        </div>
+
+        <div class="relative z-20 mx-auto max-w-7xl px-6 pb-10 pt-16 sm:pt-20 lg:px-8 lg:pt-24">
             <div class="grid items-center gap-12 lg:grid-cols-12">
                 <div class="lg:col-span-7">
-                    <div class="inline-flex items-center gap-2 rounded-md border border-[#B8862D]/45 bg-[#B8862D]/15 px-3 py-1 text-xs font-medium text-[#F0D496]">
+                    <div class="inline-flex items-center gap-2 rounded-md border border-[#D4A44C]/50 bg-[#0B1E35]/65 px-3 py-1 text-xs font-medium text-[#F0D496] backdrop-blur-sm">
                         <span>PORTAL LAYANAN &amp; INFORMASI PUBLIK DAERAH</span>
                     </div>
 
-                    <h1 class="mt-5 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
+                    <h1 class="mt-5 font-serif text-4xl font-semibold leading-[1.12] tracking-tight text-white drop-shadow-xs sm:text-5xl lg:text-[3.35rem]">
                         Tata Kelola Pemerintahan yang Terbuka, Cepat, dan Akuntabel.
                     </h1>
 
-                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+                    <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
                         Akses resmi seluruh layanan administrasi kependudukan, perizinan berusaha, keterbukaan anggaran daerah (APBD), serta kanal pengaduan masyarakat Kota Nusantara dalam satu pintu terpadu.
                     </p>
 
-                    {{-- Direct Service Search Bar (GOV.UK / GovTech SG Pattern) --}}
+                    {{-- Direct Service Search Bar --}}
                     <form id="hero-search-form" class="mt-8 max-w-xl">
                         <label for="hero-search-input" class="sr-only">Cari layanan publik</label>
                         <div class="flex flex-col gap-2 sm:flex-row">
@@ -36,12 +73,12 @@
                                     id="hero-search-input"
                                     type="search"
                                     placeholder="Cari layanan: KTP-el, NIB, RSUD, Pajak PBB..."
-                                    class="w-full rounded-lg border border-white/20 bg-white px-11 py-3.5 text-sm text-slate-900 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#D4A44C]"
+                                    class="w-full rounded-lg border border-white/25 bg-white/95 px-11 py-3.5 text-sm text-slate-900 placeholder-slate-500 shadow-lg outline-none focus:bg-white focus:ring-2 focus:ring-[#D4A44C]"
                                 >
                             </div>
                             <button
                                 type="submit"
-                                class="cursor-pointer rounded-lg bg-[#B8862D] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#9E7122]"
+                                class="cursor-pointer rounded-lg bg-[#B8862D] px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition hover:bg-[#9E7122]"
                             >
                                 Cari Layanan
                             </button>
@@ -49,22 +86,22 @@
                     </form>
 
                     {{-- Quick Popular Topics --}}
-                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-300">
-                        <span class="text-slate-400">Akses cepat:</span>
-                        <a href="#layanan" class="underline decoration-white/30 underline-offset-4 hover:text-white">KTP-el &amp; KK</a>
+                    <div class="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-200">
+                        <span class="text-slate-300">Akses cepat:</span>
+                        <a href="#layanan" class="underline decoration-white/40 underline-offset-4 hover:text-white">KTP-el &amp; KK</a>
                         <span>·</span>
-                        <a href="#layanan" class="underline decoration-white/30 underline-offset-4 hover:text-white">Perizinan OSS</a>
+                        <a href="#layanan" class="underline decoration-white/40 underline-offset-4 hover:text-white">Perizinan OSS</a>
                         <span>·</span>
-                        <a href="#transparansi" class="underline decoration-white/30 underline-offset-4 hover:text-white">Ringkasan APBD 2026</a>
+                        <a href="#transparansi" class="underline decoration-white/40 underline-offset-4 hover:text-white">Ringkasan APBD 2026</a>
                         <span>·</span>
-                        <a href="#lacak-tiket" class="underline decoration-white/30 underline-offset-4 hover:text-white">Lacak Tiket Aduan</a>
+                        <a href="#lacak-tiket" class="underline decoration-white/40 underline-offset-4 hover:text-white">Lacak Tiket Aduan</a>
                     </div>
                 </div>
 
                 {{-- Right Column: Official Executive Performance Card --}}
                 <div class="lg:col-span-5">
-                    <div class="rounded-2xl border border-white/15 bg-[#143154]/90 p-6 shadow-2xl backdrop-blur-sm sm:p-7">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div class="rounded-2xl border border-white/20 bg-[#0B1E35]/80 p-6 shadow-2xl backdrop-blur-md sm:p-7">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4">
                             <div>
                                 <p class="font-mono text-[11px] uppercase tracking-wider text-[#E5BE73]">Indikator Kinerja Daerah</p>
                                 <h2 class="mt-1 font-serif text-xl font-semibold text-white">Laporan Publik Semester II · 2026</h2>
@@ -76,18 +113,60 @@
 
                         <div class="mt-5 grid grid-cols-2 gap-4">
                             @foreach ($keyIndicators as $ind)
-                                <div class="rounded-xl border border-white/10 bg-[#0F2744]/75 p-4">
+                                <div class="rounded-xl border border-white/10 bg-[#0F2744]/80 p-4">
                                     <div class="font-mono text-2xl font-semibold text-white">{{ $ind['value'] }}</div>
-                                    <div class="mt-1 text-xs font-semibold text-slate-200">{{ $ind['label'] }}</div>
-                                    <div class="mt-0.5 text-[11px] text-slate-400">{{ $ind['sub'] }}</div>
+                                    <div class="mt-1 text-xs font-semibold text-slate-100">{{ $ind['label'] }}</div>
+                                    <div class="mt-0.5 text-[11px] text-slate-300">{{ $ind['sub'] }}</div>
                                 </div>
                             @endforeach
                         </div>
 
-                        <div class="mt-5 flex items-center justify-between rounded-xl border border-[#B8862D]/30 bg-[#B8862D]/10 px-4 py-3 text-xs">
-                            <span class="text-slate-200">Total pengaduan tercatat di sistem:</span>
+                        <div class="mt-5 flex items-center justify-between rounded-xl border border-[#D4A44C]/35 bg-[#B8862D]/15 px-4 py-3 text-xs">
+                            <span class="text-slate-100">Total pengaduan tercatat di sistem:</span>
                             <span id="total-reports-count" class="font-mono font-semibold text-[#F0D496]">{{ $totalReports }} Laporan Tercatat</span>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            {{-- Bottom Photographic Banner Controls & Progress Indicators --}}
+            <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-5 sm:flex-row sm:items-center">
+                <p id="hero-slide-caption" class="font-mono text-xs text-slate-200">
+                    {{ $heroSlides[0]['caption'] }}
+                </p>
+
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-2">
+                        @foreach ($heroSlides as $idx => $slide)
+                            <button
+                                type="button"
+                                data-hero-dot="{{ $idx }}"
+                                aria-label="Tampilkan slide {{ $idx + 1 }}"
+                                aria-current="{{ $idx === 0 ? 'true' : 'false' }}"
+                                class="hero-slide-indicator relative h-1.5 w-10 cursor-pointer overflow-hidden rounded-full bg-white/25 transition hover:bg-white/40 {{ $idx === 0 ? 'is-active' : '' }}"
+                            >
+                                <span class="hero-slide-progress-fill absolute inset-0 block rounded-full bg-[#E5BE73]"></span>
+                            </button>
+                        @endforeach
+                    </div>
+
+                    <div class="ml-1 flex items-center gap-1.5">
+                        <button
+                            id="hero-slide-prev"
+                            type="button"
+                            aria-label="Slide sebelumnya"
+                            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#0B1E35]/60 text-xs text-white backdrop-blur-sm transition hover:border-[#E5BE73] hover:bg-[#0F2744]"
+                        >
+                            ←
+                        </button>
+                        <button
+                            id="hero-slide-next"
+                            type="button"
+                            aria-label="Slide berikutnya"
+                            class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md border border-white/20 bg-[#0B1E35]/60 text-xs text-white backdrop-blur-sm transition hover:border-[#E5BE73] hover:bg-[#0F2744]"
+                        >
+                            →
+                        </button>
                     </div>
                 </div>
             </div>

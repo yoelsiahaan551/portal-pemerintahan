@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     initMobileNav();
+    initHeroSlideshow();
     initServiceSearchAndFilter();
     initServiceModal();
     initArticleModal();
@@ -24,6 +25,83 @@ function initMobileNav() {
             btn.setAttribute('aria-expanded', 'false');
         });
     });
+}
+
+function initHeroSlideshow() {
+    const slides = Array.from(document.querySelectorAll('[data-hero-slide]'));
+    const indicators = Array.from(document.querySelectorAll('[data-hero-dot]'));
+    const captionEl = document.getElementById('hero-slide-caption');
+    const prevBtn = document.getElementById('hero-slide-prev');
+    const nextBtn = document.getElementById('hero-slide-next');
+    const heroSection = document.getElementById('beranda');
+
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer = null;
+    const INTERVAL_MS = 6000;
+
+    const goTo = (index) => {
+        current = (index + slides.length) % slides.length;
+
+        slides.forEach((slide, i) => {
+            const active = i === current;
+            slide.classList.toggle('is-active', active);
+            slide.setAttribute('aria-hidden', String(!active));
+        });
+
+        indicators.forEach((dot, i) => {
+            const active = i === current;
+            dot.classList.remove('is-active');
+            dot.setAttribute('aria-current', active ? 'true' : 'false');
+            if (active) {
+                void dot.offsetWidth;
+                dot.classList.add('is-active');
+            }
+        });
+
+        if (captionEl) {
+            captionEl.textContent = slides[current].dataset.slideCaption || '';
+        }
+    };
+
+    const startAuto = () => {
+        stopAuto();
+        timer = setInterval(() => goTo(current + 1), INTERVAL_MS);
+    };
+
+    const stopAuto = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+    };
+
+    indicators.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            goTo(i);
+            startAuto();
+        });
+    });
+
+    prevBtn?.addEventListener('click', () => {
+        goTo(current - 1);
+        startAuto();
+    });
+
+    nextBtn?.addEventListener('click', () => {
+        goTo(current + 1);
+        startAuto();
+    });
+
+    // Pause auto-advance when user interacts with hero form inputs
+    heroSection?.querySelectorAll('input').forEach((inp) => {
+        inp.addEventListener('focus', stopAuto);
+        inp.addEventListener('blur', startAuto);
+    });
+
+    goTo(0);
+    startAuto();
 }
 
 function initServiceSearchAndFilter() {
