@@ -41,9 +41,9 @@
                 </div>
             @endforeach
 
-            {{-- Authoritative Sovereign Navy Scrim for High-Contrast Editorial Readability --}}
-            <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#09182B]/92 via-[#0F2744]/78 to-[#0B1E35]/58"></div>
-            <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#09182B]/85 via-transparent to-[#09182B]/35"></div>
+            {{-- Authoritative Sovereign Navy Scrim: Crisp left legibility while letting vivid civic photography shine --}}
+            <div class="absolute inset-0 z-10 bg-gradient-to-r from-[#09182B]/86 via-[#0F2744]/58 to-[#0B1E35]/30"></div>
+            <div class="absolute inset-0 z-10 bg-gradient-to-t from-[#09182B]/72 via-transparent to-[#09182B]/22"></div>
         </div>
 
         <div class="relative z-20 mx-auto max-w-7xl px-6 pb-10 pt-16 sm:pt-20 lg:px-8 lg:pt-24">
