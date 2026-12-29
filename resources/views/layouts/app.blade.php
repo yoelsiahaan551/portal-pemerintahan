@@ -12,7 +12,8 @@
     <meta property="og:title" content="SIPRAJA — Portal Resmi Pemerintah Kota Nusantara">
     <meta property="og:description" content="Portal Resmi Pemerintah Daerah: Layanan Publik Terpadu, Berita Resmi, Transparansi APBD 2026, dan Pengaduan Masyarakat.">
 
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230F2744'/%3E%3Cpath d='M32 12L49 20V33C49 43.5 41.8 50.8 32 54C22.2 50.8 15 43.5 15 33V20L32 12Z' fill='none' stroke='%23B8862D' stroke-width='3.5'/%3E%3Cpath d='M25 32L30 37L40 26' fill='none' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <meta property="og:image" content="https://portal-pemerintahan.vercel.app/images/logo-sipraja.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=ibm-plex-mono:400,500,600|newsreader:500,600,700|plus-jakarta-sans:400,500,600,700&display=swap" rel="stylesheet" />
@@ -33,12 +34,11 @@
                 <div class="grid gap-10 md:grid-cols-12">
                     <div class="md:col-span-5">
                         <div class="flex items-center gap-3.5">
-                            <div class="flex h-11 w-11 items-center justify-center rounded-lg border border-[#B8862D]/50 bg-[#132E4F]">
-                                <svg class="h-6 w-6 text-[#D4A44C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
-                                </svg>
-                            </div>
+                            <img
+                                src="/images/logo-sipraja.png"
+                                alt="Lambang Pemerintah Kota Nusantara — SIPRAJA"
+                                class="h-14 w-14 object-contain"
+                            >
                             <div>
                                 <p class="font-serif text-lg font-semibold text-white">Pemerintah Kota Nusantara</p>
                                 <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Portal Resmi SIPRAJA · SPBE Nasional</p>

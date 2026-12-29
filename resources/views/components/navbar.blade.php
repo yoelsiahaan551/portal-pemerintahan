@@ -17,13 +17,12 @@
     {{-- Main Dignified Institutional Navbar --}}
     <nav class="border-b border-slate-200 bg-white/95 backdrop-blur-md">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-3.5 lg:px-8">
-            <a href="#beranda" class="flex items-center gap-3.5">
-                <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0F2744] ring-1 ring-[#B8862D]/50">
-                    <svg class="h-6 w-6 text-[#D4A44C]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 3.5v5.5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6.5L12 3z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
-                    </svg>
-                </div>
+            <a href="#beranda" class="flex items-center gap-3">
+                <img
+                    src="/images/logo-sipraja.png"
+                    alt="Lambang Pemerintah Kota Nusantara — SIPRAJA"
+                    class="h-12 w-12 object-contain"
+                >
                 <div>
                     <div class="flex items-center gap-2">
                         <span class="font-serif text-lg font-semibold leading-none tracking-tight text-[#0F2744] sm:text-xl">SIPRAJA</span>
